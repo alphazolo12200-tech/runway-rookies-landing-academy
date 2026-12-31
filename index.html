@@ -179,11 +179,11 @@ function loop(t){if(P&&W){const dt=Math.min(.05,(t-(loop.l||t))/1000);loop.l=t;u
 cv.addEventListener("pointerdown",e=>{if(state!="fly")return;org={x:e.clientX,y:e.clientY};try{cv.setPointerCapture(e.pointerId)}catch(x){}});
 cv.addEventListener("pointermove",e=>{if(org){stick.x=clamp((e.clientX-org.x)/60,-1,1);stick.y=clamp((org.y-e.clientY)/60,-1,1)}});
 ["pointerup","pointercancel"].forEach(t=>cv.addEventListener(t,()=>{org=null;stick.x=stick.y=0}));
-addEventListener("keydown",e=>{keys[e.key]=1});addEventListener("keyup",e=>{keys[e.key]=0});
-$("bg").onclick=()=>{gear=!gear;$("bg").textContent="GEAR: "+(gear?"DOWN":"UP");$("bg").classList.toggle("on",gear);snd(300,.15,"square",.05)};
-$("bl").onclick=()=>{ldg=!ldg;$("bl").textContent="LDG LIGHTS: "+(ldg?"ON":"OFF");$("bl").classList.toggle("on",ldg);snd(600,.08,"square",.04)};
-$("bs").onclick=()=>{spd=Math.max(-AC[cfg.ac].v*.2,spd-AC[cfg.ac].v*.06)};
-$("bf").onclick=()=>{spd=Math.min(AC[cfg.ac].v*.3,spd+AC[cfg.ac].v*.06)};
+addEventListener("keydown",e=>{keys[e.key]=1;const k=e.key.toLowerCase();if(state=="fly"&&!e.repeat){if(k=="g")$("bg").onpointerdown();if(k=="l")$("bl").onpointerdown()}});addEventListener("keyup",e=>{keys[e.key]=0});
+$("bg").onpointerdown=()=>{gear=!gear;$("bg").textContent="GEAR: "+(gear?"DOWN":"UP");$("bg").classList.toggle("on",gear);snd(300,.15,"square",.05)};
+$("bl").onpointerdown=()=>{ldg=!ldg;$("bl").textContent="LDG LIGHTS: "+(ldg?"ON":"OFF");$("bl").classList.toggle("on",ldg);snd(600,.08,"square",.04)};
+$("bs").onpointerdown=()=>{spd=Math.max(-AC[cfg.ac].v*.2,spd-AC[cfg.ac].v*.06)};
+$("bf").onpointerdown=()=>{spd=Math.min(AC[cfg.ac].v*.3,spd+AC[cfg.ac].v*.06)};
 $("bm").onclick=()=>{mute=!mute;$("bm").textContent=mute?"🔇":"🔊";if(engG)engG.gain.value=mute||state!="fly"?0:.02};
 P={x:0,y:200,z:-2000,psi:0,gam:-3*R,roll:0,v:33,th:0};
 rs();menu();requestAnimationFrame(loop);
