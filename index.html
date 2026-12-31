@@ -170,7 +170,7 @@ else if(e){
 if(!gear&&P.y<150)m="Lower the landing gear! Press GEAR";
 else if(cfg.t=="night"&&!ldg&&P.y<300)m="Night landing: press LDG LIGHTS";
 else if(P.y<9)m="FLARE! Gently pull up...";
-else if(P.z<0&&Math.abs(P.x)>14)m=P.x>0?"Turn left to line up with the runway":"Turn right to line up with the runway";
+else if(P.z<0&&Math.abs(P.x)>14)m=(P.x>0?"Turn left":"Turn right")+" to line up • "+["Slope: too low, pull up","Slope: a little low","Slope on target ✔","Slope: a little high","Slope: too high, nose down"][n];
 else m=["Too low! Pull up gently","A little low: ease up","PERFECT! Stay right here","A little high: ease down","Too high! Lower the nose"][PZ-P.z>30?n:lastW]}
 if(state=="roll")m="Touchdown! Rolling out...";
 $("coach").hidden=!m;$("coach").textContent=m;
